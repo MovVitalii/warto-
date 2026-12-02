@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nasze wartości</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="welcome" id="wel">
+<svg viewBox="0 0 200 200" aria-hidden="true"><g class="spin" id="wr"></g><polygon points="100,62 133,81 133,119 100,138 67,119 67,81" fill="none" stroke="var(--c)" stroke-width="1.5"/></svg>
+<h1 class="wt">Witaj!</h1>
+<p>Poznaj siedem wartości, które nas łączą. Wybieraj je po kolei i odkrywaj, co oznaczają.</p>
+<button class="go" id="go">Dalej</button>
+</div>
+<main>
+<header><h1>Nasze wartości</h1><div class="prog">Odkryto <b id="cnt">0</b> z 7</div></header>
+<section class="stage" aria-live="polite">
+<div class="emb">
+<svg viewBox="0 0 200 200" aria-hidden="true">
+<circle cx="100" cy="100" r="92" fill="none" stroke="var(--line)" stroke-dasharray="2 5"/>
+<g class="spin"><circle cx="100" cy="100" r="66" fill="none" stroke="var(--c)" stroke-opacity=".35" stroke-dasharray="14 10"/></g>
+<g class="ring" id="ring"></g>
+<circle class="core" cx="100" cy="100" r="44"/>
+<g id="ico" transform="translate(76 76) scale(2)"></g>
+</svg>
+</div>
+<div class="txt"><h2 id="ttl"></h2><div id="body"></div></div>
+</section>
+<section id="deck" hidden aria-label="Prezentacja"><div class="dk" id="dk"></div><div class="ctl"><button class="bt" id="pv">Wstecz</button><div class="dots" id="dots"></div><button class="bt" id="nx">Dalej</button></div></section>
+<nav id="nav" role="tablist" aria-label="Wybierz wartość"></nav>
+<p class="hint">Wybierz wartość lub użyj strzałek ← →</p>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
