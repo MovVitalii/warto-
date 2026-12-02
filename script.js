@@ -41,7 +41,7 @@ function pick(k){
 document.addEventListener('keydown',function(e){if(!document.body.classList.contains('started'))return;if(e.key==='ArrowRight')pick(cur+1);if(e.key==='ArrowLeft')pick(cur-1)});
 var IM={'a': 'images/portrait.jpg', 'b': 'images/zespol.jpg', 'c': 'images/schody.jpg', 'd': 'images/notatki.jpg', 'e': 'images/dlon.jpg'};
 var SL=[
-`<div><p class="k">Jedna z naszych kluczowych wartości</p><h3>Ciągle się doskonalimy</h3></div><div class="ph" style="background-image:url(${IM.a});background-position:center 30%"></div>`,
+`<div><p class="k"></div><div class="ph" style="background-image:url(${IM.a});background-position:center 30%"></div>`,
 `<div class="solo-wrap"><p class="k">Co to oznacza?</p><h3>Szukamy lepszych rozwiązań i prosimy o feedback</h3>
 <div class="it"><i>1</i><div><b>Brak lęku przed zmianą</b><span>Kwestionujemy rutynę. Nie robimy czegoś tylko dlatego, że ‚zawsze tak było’.</span></div></div>
 <div class="it"><i>2</i><div><b>Opinia innych ludzi</b><span>Proszenie o feedback nie jest słabością – to najszybsza droga do rozwoju.</span></div></div>
