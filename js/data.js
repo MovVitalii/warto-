@@ -84,7 +84,7 @@ const SLIDES = [
     photo: IMAGES.portrait,
     position: 'center 30%',
     html: `
-      <h3>Ciągle się udoskonalamy</h3>`
+      <h3>Ciągle się doskonalimy</h3>`
   },
   {
     html: `
