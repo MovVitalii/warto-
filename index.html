@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Nasze wartości</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- Ekran powitalny -->
+  <div class="welcome" id="welcome">
+    <svg viewBox="0 0 200 200" aria-hidden="true">
+      <g class="spin" id="welcomeRing"></g>
+      <polygon points="100,62 133,81 133,119 100,138 67,119 67,81"
+               fill="none" stroke="var(--c)" stroke-width="1.5" />
+    </svg>
+    <h1 class="welcome__title">Witaj!</h1>
+    <p>Poznaj siedem wartości, które nas łączą. Wybieraj je po kolei i odkrywaj, co oznaczają.</p>
+    <button class="btn btn--start" id="startBtn" type="button">Dalej</button>
+  </div>
+
+  <main>
+    <header class="header">
+      <h1>Nasze wartości</h1>
+      <div class="progress">Odkryto <b id="counter">0</b> z 7</div>
+    </header>
+
+    <section class="stage" id="stage" aria-live="polite">
+
+      <!-- Animowana emblemat + canvas reagujący na mysz -->
+      <div class="emblem" id="emblem">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <circle cx="100" cy="100" r="92" fill="none" stroke="var(--line)" stroke-dasharray="2 5" />
+          <g class="spin">
+            <circle cx="100" cy="100" r="66" fill="none"
+                    stroke="var(--c)" stroke-opacity=".35" stroke-dasharray="14 10" />
+          </g>
+          <g class="ring" id="ring"></g>
+          <circle class="core" cx="100" cy="100" r="44" />
+          <g id="icon" transform="translate(76 76) scale(2)"></g>
+        </svg>
+        <canvas class="emblem__fx" id="fx" aria-hidden="true"></canvas>
+      </div>
+
+      <!-- Opis wartości (ukrywany przy ostatniej wartości) -->
+      <div class="text-panel" id="textPanel">
+        <h2 id="title"></h2>
+        <div id="body"></div>
+      </div>
+
+      <!-- Prezentacja: otwiera się obok emblematu przy ostatniej wartości -->
+      <section class="deck" id="deck" hidden aria-label="Prezentacja">
+        <div class="deck__frame" id="deckFrame"></div>
+        <div class="deck__controls">
+          <button class="btn" id="prevBtn" type="button">Wstecz</button>
+          <div class="dots" id="dots"></div>
+          <button class="btn" id="nextBtn" type="button">Dalej</button>
+        </div>
+      </section>
+
+    </section>
+
+    <nav class="nav" id="nav" role="tablist" aria-label="Wybierz wartość"></nav>
+    <p class="hint">Wybierz wartość lub użyj strzałek ← →</p>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/fx.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>
