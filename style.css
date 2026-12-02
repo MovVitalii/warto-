@@ -1,76 +1,635 @@
-:root{--bg:#0e1020;--fg:#f1efff;--mut:#a29fc4;--panel:rgba(255,255,255,.05);--line:rgba(255,255,255,.14);--c:#7cf0c9;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f3f1fb;--fg:#1b1a33;--mut:#5d5a82;--panel:rgba(20,20,60,.05);--line:rgba(20,20,60,.18);color-scheme:light}}
-:root[data-theme="dark"]{--bg:#0e1020;--fg:#f1efff;--mut:#a29fc4}
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%}
-body{background:var(--bg);color:var(--fg);font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;overflow-x:hidden;position:relative}
-body::before{content:"";position:fixed;inset:0;background:radial-gradient(60% 55% at 28% 38%,color-mix(in srgb,var(--c) 32%,transparent),transparent 70%);transition:background .7s;pointer-events:none}
-main{position:relative;max-width:1100px;margin:0 auto;padding:28px 20px 36px;min-height:100svh;display:flex;flex-direction:column}
-header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
-h1{font-size:1.1rem;font-weight:600;margin:0;color:var(--mut);letter-spacing:.02em}
-.prog{font-size:.9rem;color:var(--mut)}
-.prog b{color:var(--c);font-size:1.1rem}
-.stage{flex:1;display:grid;grid-template-columns:minmax(260px,5fr) 6fr;gap:32px;align-items:center;padding:24px 0}
-.emb{position:relative;width:100%;max-width:440px;margin:0 auto;aspect-ratio:1}
-.emb svg{width:100%;height:100%;overflow:visible}
-.ring{transform-origin:100px 100px;transition:transform 1s cubic-bezier(.7,0,.2,1)}
-.spin{transform-origin:100px 100px;animation:sp 40s linear infinite}
-@keyframes sp{to{transform:rotate(360deg)}}
-.node{fill:var(--panel);stroke:var(--line);stroke-width:1;transition:all .5s}
-.node.on{fill:var(--c);stroke:var(--c)}
-.node.seen{stroke:var(--c)}
-.core{fill:color-mix(in srgb,var(--c) 18%,var(--bg));stroke:var(--c);stroke-width:1.5;transition:all .6s}
-.icon{fill:none;stroke:var(--c);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:stroke .6s}
-.pop{animation:pop .7s cubic-bezier(.2,1.4,.4,1)}
-@keyframes pop{from{transform:scale(.4) rotate(-25deg);opacity:0}}
-.txt{min-height:300px}
-h2{font-size:clamp(2rem,5vw,3.4rem);line-height:1.08;margin:0 0 22px;font-weight:700}
-.txt p{margin:0 0 12px;padding:12px 16px;border-left:3px solid var(--c);background:linear-gradient(90deg,var(--panel),transparent);font-size:1.05rem;line-height:1.55;max-width:60ch;opacity:0;transform:translateX(-14px);animation:in .5s forwards}
-@keyframes in{to{opacity:1;transform:none}}
-nav{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding-top:8px}
-nav button{--k:var(--c);appearance:none;border:0;cursor:pointer;width:104px;height:116px;padding:0;color:var(--fg);font:inherit;font-size:.74rem;line-height:1.2;background:var(--line);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);position:relative;transition:transform .3s,background .3s}
-nav button span{position:absolute;inset:2px;clip-path:inherit;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:0 14px;transition:background .3s}
-nav button svg{width:30px;height:30px;stroke:var(--k);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-nav button:hover{transform:translateY(-4px)}
-nav button[aria-selected="true"]{background:var(--k);transform:translateY(-10px) scale(1.08)}
-nav button[aria-selected="true"] span{background:color-mix(in srgb,var(--k) 22%,var(--bg))}
-nav button.seen:not([aria-selected="true"]){background:color-mix(in srgb,var(--k) 55%,var(--line))}
-nav button:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
-.hint{text-align:center;color:var(--mut);font-size:.8rem;margin:14px 0 0}
-@media (max-width:760px){.stage{grid-template-columns:1fr;gap:8px}.emb{max-width:240px}.txt{min-height:0}nav button{width:84px;height:94px;font-size:.62rem}nav button span{padding:0 8px}nav button svg{width:24px;height:24px}}
-@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+/* ==========================================================================
+   Nasze wartości — style
+   1. Zmienne i reset
+   2. Układ strony
+   3. Emblemat (SVG + canvas)
+   4. Panel tekstowy
+   5. Nawigacja (sześciokąty)
+   6. Ekran powitalny i przyciski
+   7. Prezentacja
+   8. Responsywność i dostępność
+   ========================================================================== */
 
-@keyframes up{from{opacity:0;transform:translateY(22px)}}
-.welcome{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center;padding:24px;background:radial-gradient(60% 50% at 50% 40%,color-mix(in srgb,var(--c) 26%,transparent),transparent 75%),var(--bg);transition:opacity .8s,visibility .8s}
-.welcome svg{width:min(56vw,270px);overflow:visible}
-.wt{font-size:clamp(2.4rem,8vw,4.6rem);font-weight:700;line-height:1.05;margin:0}
-.welcome p{margin:0;color:var(--mut);max-width:34ch;line-height:1.55;font-size:1.05rem}
-.go,.bt{appearance:none;border:0;cursor:pointer;font:inherit;font-weight:600;color:var(--bg);background:var(--c);padding:14px 44px;font-size:1.05rem;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);transition:transform .25s,background .6s}
-.go:hover,.bt:hover{transform:translateY(-3px)}
-.go:focus-visible,.bt:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
-body.started .welcome{opacity:0;visibility:hidden}
-main{transition:opacity .9s .35s}
-body:not(.started) main{opacity:0;pointer-events:none}
-#deck{width:100%;max-width:920px;margin:0 auto 26px}
-#deck:not([hidden]){animation:up .7s 1.4s both}
-#deck[hidden]{display:none}
-.dk{display:grid;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 7%,var(--bg));min-height:340px;overflow:hidden;transition:border-color .6s}
-.sl{grid-area:1/1;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;padding:28px 34px;opacity:0;transform:translateX(34px);transition:opacity .5s,transform .5s;pointer-events:none}
-.sl.on{opacity:1;transform:none;pointer-events:auto}
-.sl.solo{grid-template-columns:1fr;max-width:640px;margin:0 auto}
-.sl h3{margin:0 0 12px;font-size:clamp(1.3rem,3.2vw,2rem);line-height:1.15}
-.sl .k{color:var(--c);font-size:.95rem;margin:0 0 10px}
-.sl p{margin:0 0 10px;line-height:1.55;color:var(--fg)}
-.sl .q{font-size:clamp(1.15rem,2.6vw,1.6rem);font-weight:700;line-height:1.3;border-left:3px solid var(--c);padding-left:14px;margin-bottom:14px}
-.sl .it{display:flex;gap:12px;align-items:flex-start;margin:0 0 10px}
-.sl .it i{flex:none;width:34px;height:38px;display:grid;place-items:center;font-style:normal;font-weight:700;color:var(--bg);background:var(--c);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);transition:background .6s}
-.sl .it b{display:block}
-.sl .it span{color:var(--mut);font-size:.93rem;line-height:1.45}
-.ph{width:100%;height:100%;min-height:220px;max-height:330px;background-size:cover;background-position:center;clip-path:polygon(14% 0,100% 0,100% 86%,86% 100%,0 100%,0 14%)}
-.ctl{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px}
-.ctl .bt{padding:10px 26px;font-size:.95rem}
-.ctl .bt[disabled]{opacity:.3;pointer-events:none}
-.dots{display:flex;gap:7px;align-items:center;color:var(--mut);font-size:.85rem}
-.dots u{width:9px;height:9px;background:var(--line);text-decoration:none;cursor:pointer;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);transition:all .3s}
-.dots u.on{background:var(--c);transform:scale(1.5)}
-@media (max-width:760px){.sl{grid-template-columns:1fr;gap:14px;padding:20px 18px}.ph{min-height:150px;max-height:200px}}
+
+/* 1. Zmienne i reset
+   ========================================================================== */
+
+:root {
+  --bg: #0e1020;
+  --fg: #f1efff;
+  --mut: #a29fc4;
+  --panel: rgba(255, 255, 255, .05);
+  --line: rgba(255, 255, 255, .14);
+  --c: #7cf0c9;
+
+  color-scheme: dark;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #f3f1fb;
+    --fg: #1b1a33;
+    --mut: #5d5a82;
+    --panel: rgba(20, 20, 60, .05);
+    --line: rgba(20, 20, 60, .18);
+
+    color-scheme: light;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0e1020;
+  --fg: #f1efff;
+  --mut: #a29fc4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  position: relative;
+  overflow-x: hidden;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+}
+
+/* Poświata w kolorze aktualnej wartości */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(60% 55% at 28% 38%,
+              color-mix(in srgb, var(--c) 32%, transparent),
+              transparent 70%);
+  transition: background .7s;
+  pointer-events: none;
+}
+
+
+/* 2. Układ strony
+   ========================================================================== */
+
+main {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  max-width: 1100px;
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: 28px 20px 36px;
+  transition: opacity .9s .35s;
+}
+
+body:not(.started) main {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.header h1 {
+  margin: 0;
+  color: var(--mut);
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+
+.progress {
+  color: var(--mut);
+  font-size: .9rem;
+}
+
+.progress b {
+  color: var(--c);
+  font-size: 1.1rem;
+}
+
+.stage {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(260px, 5fr) 6fr;
+  align-items: center;
+  gap: 32px;
+  padding: 24px 0;
+}
+
+.hint {
+  margin: 14px 0 0;
+  color: var(--mut);
+  font-size: .8rem;
+  text-align: center;
+}
+
+
+/* 3. Emblemat (SVG + canvas)
+   ========================================================================== */
+
+.emblem {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  aspect-ratio: 1;
+}
+
+.emblem svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  /* delikatne przechylanie za kursorem — zmienne ustawia js/fx.js */
+  transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform .25s ease-out;
+}
+
+/* Warstwa canvas leży nad SVG i łapie mysz / dotyk */
+.emblem__fx {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.ring {
+  transform-origin: 100px 100px;
+  transition: transform 1s cubic-bezier(.7, 0, .2, 1);
+}
+
+.spin {
+  transform-origin: 100px 100px;
+  animation: spin 40s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.node {
+  fill: var(--panel);
+  stroke: var(--line);
+  stroke-width: 1;
+  transition: all .5s;
+}
+
+.node.on {
+  fill: var(--c);
+  stroke: var(--c);
+}
+
+.node.seen {
+  stroke: var(--c);
+}
+
+.core {
+  transform-origin: 100px 100px;
+  fill: color-mix(in srgb, var(--c) 18%, var(--bg));
+  stroke: var(--c);
+  stroke-width: 1.5;
+  transition: fill .6s, stroke .6s;
+}
+
+/* Puls rdzenia po kliknięciu */
+.core.pulse {
+  animation: core-pulse .6s ease-out;
+}
+
+@keyframes core-pulse {
+  40% { transform: scale(1.14); }
+}
+
+.icon {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke .6s;
+}
+
+.pop {
+  animation: pop .7s cubic-bezier(.2, 1.4, .4, 1);
+}
+
+@keyframes pop {
+  from {
+    transform: scale(.4) rotate(-25deg);
+    opacity: 0;
+  }
+}
+
+
+/* 4. Panel tekstowy
+   ========================================================================== */
+
+.text-panel {
+  min-height: 300px;
+}
+
+.text-panel[hidden] {
+  display: none;
+}
+
+.text-panel h2 {
+  margin: 0 0 22px;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1.08;
+}
+
+.text-panel p {
+  max-width: 60ch;
+  margin: 0 0 12px;
+  padding: 12px 16px;
+  border-left: 3px solid var(--c);
+  background: linear-gradient(90deg, var(--panel), transparent);
+  font-size: 1.05rem;
+  line-height: 1.55;
+  opacity: 0;
+  transform: translateX(-14px);
+  animation: slide-in .5s forwards;
+}
+
+@keyframes slide-in {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+
+/* 5. Nawigacja (sześciokąty)
+   ========================================================================== */
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  padding-top: 8px;
+}
+
+.nav button {
+  --k: var(--c);
+
+  appearance: none;
+  position: relative;
+  width: 104px;
+  height: 116px;
+  padding: 0;
+  border: 0;
+  background: var(--line);
+  color: var(--fg);
+  font: inherit;
+  font-size: .74rem;
+  line-height: 1.2;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  cursor: pointer;
+  transition: transform .3s, background .3s;
+}
+
+.nav button span {
+  position: absolute;
+  inset: 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 14px;
+  background: var(--bg);
+  clip-path: inherit;
+  transition: background .3s;
+}
+
+.nav button svg {
+  width: 30px;
+  height: 30px;
+  stroke: var(--k);
+  fill: none;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nav button:hover {
+  transform: translateY(-4px);
+}
+
+.nav button[aria-selected="true"] {
+  background: var(--k);
+  transform: translateY(-10px) scale(1.08);
+}
+
+.nav button[aria-selected="true"] span {
+  background: color-mix(in srgb, var(--k) 22%, var(--bg));
+}
+
+.nav button.seen:not([aria-selected="true"]) {
+  background: color-mix(in srgb, var(--k) 55%, var(--line));
+}
+
+.nav button:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
+}
+
+
+/* 6. Ekran powitalny i przyciski
+   ========================================================================== */
+
+.welcome {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 24px;
+  text-align: center;
+  background:
+    radial-gradient(60% 50% at 50% 40%,
+      color-mix(in srgb, var(--c) 26%, transparent),
+      transparent 75%),
+    var(--bg);
+  transition: opacity .8s, visibility .8s;
+}
+
+body.started .welcome {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.welcome svg {
+  width: min(56vw, 270px);
+  overflow: visible;
+}
+
+.welcome p {
+  max-width: 34ch;
+  margin: 0;
+  color: var(--mut);
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+.welcome__title {
+  margin: 0;
+  font-size: clamp(2.4rem, 8vw, 4.6rem);
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.btn {
+  appearance: none;
+  padding: 10px 26px;
+  border: 0;
+  background: var(--c);
+  color: var(--bg);
+  font: inherit;
+  font-size: .95rem;
+  font-weight: 600;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px),
+                     calc(100% - 10px) 100%, 0 100%, 0 10px);
+  cursor: pointer;
+  transition: transform .25s, background .6s;
+}
+
+.btn--start {
+  padding: 14px 44px;
+  font-size: 1.05rem;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
+}
+
+.btn[disabled] {
+  opacity: .3;
+  pointer-events: none;
+}
+
+
+/* 7. Prezentacja (druga kolumna obok emblematu)
+   ========================================================================== */
+
+.deck {
+  width: 100%;
+}
+
+.deck[hidden] {
+  display: none;
+}
+
+.deck:not([hidden]) {
+  animation: rise .7s .25s both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+
+.deck__frame {
+  display: grid;
+  min-height: 460px;
+  overflow: hidden;
+  border: 2px solid var(--c);
+  background: color-mix(in srgb, var(--c) 7%, var(--bg));
+  transition: border-color .6s;
+}
+
+/* Wszystkie slajdy leżą w tej samej komórce siatki; widoczny jest .on */
+.slide {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px 28px;
+  opacity: 0;
+  transform: translateX(34px);
+  transition: opacity .5s, transform .5s;
+  pointer-events: none;
+}
+
+.slide.on {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.slide h3 {
+  margin: 0 0 12px;
+  font-size: clamp(1.3rem, 2.6vw, 1.8rem);
+  line-height: 1.15;
+}
+
+.slide p {
+  margin: 0 0 10px;
+  color: var(--fg);
+  line-height: 1.55;
+}
+
+.slide__photo {
+  flex: none;
+  order: -1;
+  width: 100%;
+  height: clamp(140px, 24vh, 200px);
+  background-size: cover;
+  background-position: center;
+  clip-path: polygon(8% 0, 100% 0, 100% 84%, 92% 100%, 0 100%, 0 16%);
+}
+
+.slide__kicker {
+  margin: 0 0 10px;
+  color: var(--c);
+  font-size: .95rem;
+}
+
+.slide__quote {
+  margin-bottom: 14px;
+  padding-left: 14px;
+  border-left: 3px solid var(--c);
+  font-size: clamp(1.1rem, 2.2vw, 1.4rem);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0 0 10px;
+}
+
+.step i {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 38px;
+  background: var(--c);
+  color: var(--bg);
+  font-style: normal;
+  font-weight: 700;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  transition: background .6s;
+}
+
+.step b {
+  display: block;
+}
+
+.step span {
+  color: var(--mut);
+  font-size: .93rem;
+  line-height: 1.45;
+}
+
+.deck__controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.dots {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--mut);
+  font-size: .85rem;
+}
+
+.dots u {
+  width: 9px;
+  height: 9px;
+  background: var(--line);
+  text-decoration: none;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  cursor: pointer;
+  transition: all .3s;
+}
+
+.dots u.on {
+  background: var(--c);
+  transform: scale(1.5);
+}
+
+
+/* 8. Responsywność i dostępność
+   ========================================================================== */
+
+@media (max-width: 760px) {
+  .stage {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .emblem {
+    max-width: 240px;
+  }
+
+  .text-panel {
+    min-height: 0;
+  }
+
+  .nav button {
+    width: 84px;
+    height: 94px;
+    font-size: .62rem;
+  }
+
+  .nav button span {
+    padding: 0 8px;
+  }
+
+  .nav button svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .deck__frame {
+    min-height: 0;
+  }
+
+  .slide {
+    padding: 20px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: .01s !important;
+    transition-duration: .01s !important;
+  }
+}
