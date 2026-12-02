@@ -36,7 +36,7 @@ const VALUES = [
     text: 'Mamy silne nastawienie na biznes. Jesteśmy ciekawi i kreatywni oraz wykorzystujemy każdą okazję, aby dostosować się do stale zmieniających się potrzeb klientów. Nasze innowacyjne i elastyczne podejście zapewnia najlepszą ofertę i doświadczenie dla klientów'
   },
   {
-    name: 'Ciągle się udoskonalamy',
+    name: 'Ciągle się doskonalimy',
     color: '#8aa4ff',
     icon: 'up',
     text: 'Zawsze chętnie szukamy lepszej drogi rozwoju. Nieustannie poprawiamy się, bazując na opiniach zwrotnych, aby działać, uczyć się i szybko dostosowywać. Codzienne ulepszenia, duże lub małe kroki, mogą zrobić ogromną różnicę'
