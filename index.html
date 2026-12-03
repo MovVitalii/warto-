@@ -54,6 +54,36 @@
       <!-- Prezentacja: otwiera się obok emblematu przy ostatniej wartości -->
       <section class="deck" id="deck" hidden aria-label="Prezentacja">
         <div class="deck__frame" id="deckFrame"></div>
+
+        <!-- Prowadzący: maskotka komentująca każdy slajd -->
+        <div class="presenter" id="presenter">
+          <svg class="host" id="host" viewBox="0 0 120 140" aria-hidden="true">
+            <g class="host__bob">
+              <g class="host__arm host__arm--left">
+                <path d="M44 114q-14 6-20 20" />
+                <circle class="hand" cx="24" cy="134" r="4" />
+              </g>
+              <g class="host__arm host__arm--right">
+                <path d="M76 114q14 6 20 20" />
+                <circle class="hand" cx="96" cy="134" r="4" />
+              </g>
+              <path class="host__body" d="M44 106h32l-4 26H48z" />
+              <g class="host__head">
+                <path class="host__antenna" d="M60 16V7" />
+                <circle class="host__bulb" cx="60" cy="5" r="4" />
+                <polygon class="host__face" points="60,16 98,38 98,82 60,104 22,82 22,38" />
+                <ellipse class="host__eye" cx="46" cy="56" rx="5" ry="7" />
+                <ellipse class="host__eye" cx="74" cy="56" rx="5" ry="7" />
+                <ellipse class="host__mouth" cx="60" cy="79" rx="9" ry="4" />
+              </g>
+            </g>
+          </svg>
+          <p class="presenter__bubble">
+            <span id="bubbleText" aria-hidden="true"></span>
+            <span class="sr-only" id="bubbleSr"></span>
+          </p>
+        </div>
+
         <div class="deck__controls">
           <button class="btn" id="prevBtn" type="button">Wstecz</button>
           <div class="dots" id="dots"></div>
