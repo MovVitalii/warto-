@@ -24,6 +24,10 @@ const el = {
   deck: document.getElementById('deck'),
   deckFrame: document.getElementById('deckFrame'),
   dots: document.getElementById('dots'),
+  presenter: document.getElementById('presenter'),
+  host: document.getElementById('host'),
+  bubbleText: document.getElementById('bubbleText'),
+  bubbleSr: document.getElementById('bubbleSr'),
   prevBtn: document.getElementById('prevBtn'),
   nextBtn: document.getElementById('nextBtn')
 };
@@ -34,6 +38,8 @@ const buttons = [];
 let current = -1;
 let slideIndex = 0;
 let slideEls = [];
+let typingTimer = null;
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 
 /* ---------- Budowa interfejsu ---------- */
@@ -157,6 +163,7 @@ function pick(index) {
   if (showDeck) {
     goToSlide(0);
   } else {
+    clearInterval(typingTimer);
     renderText(value);
   }
 }
@@ -174,6 +181,46 @@ function goToSlide(index) {
 
   el.prevBtn.disabled = slideIndex === 0;
   el.nextBtn.disabled = slideIndex === SLIDES.length - 1;
+
+  hostSay(slideIndex);
+}
+
+
+/* ---------- Prowadzący (maskotka) ---------- */
+
+function hostSay(index) {
+  const line = HOST[index];
+  clearInterval(typingTimer);
+
+  el.host.setAttribute('class', 'host g-' + line.gesture);
+  el.presenter.classList.toggle('presenter--right', index % 2 === 1);
+
+  // podskok przy każdym nowym slajdzie
+  el.host.classList.remove('hop');
+  void el.host.getBoundingClientRect();
+  el.host.classList.add('hop');
+
+  el.bubbleSr.textContent = line.say;
+
+  if (reduceMotion) {
+    el.bubbleText.textContent = line.say;
+    return;
+  }
+
+  // „mówi”: tekst pojawia się litera po literze, buzia się rusza
+  let typed = 0;
+  el.bubbleText.textContent = '';
+  el.host.classList.add('talking');
+
+  typingTimer = setInterval(function () {
+    typed++;
+    el.bubbleText.textContent = line.say.slice(0, typed);
+
+    if (typed >= line.say.length) {
+      clearInterval(typingTimer);
+      el.host.classList.remove('talking');
+    }
+  }, 24);
 }
 
 
