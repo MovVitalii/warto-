@@ -36,7 +36,7 @@ const VALUES = [
     text: 'Mamy silne nastawienie na biznes. Jesteśmy ciekawi i kreatywni oraz wykorzystujemy każdą okazję, aby dostosować się do stale zmieniających się potrzeb klientów. Nasze innowacyjne i elastyczne podejście zapewnia najlepszą ofertę i doświadczenie dla klientów'
   },
   {
-    name: 'Ciągle się doskonalimy',
+    name: 'Ciągle się udoskonalamy',
     color: '#8aa4ff',
     icon: 'up',
     text: 'Zawsze chętnie szukamy lepszej drogi rozwoju. Nieustannie poprawiamy się, bazując na opiniach zwrotnych, aby działać, uczyć się i szybko dostosowywać. Codzienne ulepszenia, duże lub małe kroki, mogą zrobić ogromną różnicę'
@@ -84,7 +84,7 @@ const SLIDES = [
     photo: IMAGES.portrait,
     position: 'center 30%',
     html: `
-      <h3>Ciągle się doskonalimy</h3>`
+      <h3>Ciągle się udoskonalamy</h3>`
   },
   {
     html: `
@@ -139,4 +139,19 @@ const SLIDES = [
     html: `
       <h3>Dziękuję za uwagę!</h3>`
   }
+];
+
+/**
+ * Prowadzący (maskotka „Kroki”): kwestia i gest dla każdego slajdu, w kolejności SLIDES.
+ * gesture: wave | point | think | nod | cheer
+ */
+const HOST = [
+  { gesture: 'wave',  say: 'Cześć! Jestem Kroki. Dziś opowiem Wam, jak ciągle się udoskonalamy.' },
+  { gesture: 'point', say: 'Trzy rzeczy: nie bójmy się zmian, pytajmy o opinię i działajmy małymi krokami.' },
+  { gesture: 'think', say: 'Ta historia pokazuje, że czasem warto się zatrzymać i zapytać: co możemy zrobić lepiej?' },
+  { gesture: 'nod',   say: 'Feedback to prezent. Pokazuje nam to, czego sami nie widzimy.' },
+  { gesture: 'point', say: 'Tylko 1% dziennie – a z czasem różnica robi się ogromna!' },
+  { gesture: 'point', say: 'Trzy nawyki na każdy dzień. Zacznijcie od jednego.' },
+  { gesture: 'think', say: 'A teraz Wasza kolej. Jaki będzie Wasz 1% od jutra?' },
+  { gesture: 'cheer', say: 'Dziękuję za uwagę! Do zobaczenia – i samych małych kroków!' }
 ];
