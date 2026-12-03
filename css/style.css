@@ -6,7 +6,7 @@
    4. Panel tekstowy
    5. Nawigacja (sześciokąty)
    6. Ekran powitalny i przyciski
-   7. Prezentacja
+   7. Prezentacja (+ 7b. maskotka Kroki)
    8. Responsywność i dostępność
    ========================================================================== */
 
@@ -622,6 +622,148 @@ body.started .welcome {
 }
 
 
+/* 7b. Prowadzący (maskotka Kroki)
+   ========================================================================== */
+
+.presenter {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.presenter--right {
+  flex-direction: row-reverse;
+}
+
+.presenter__bubble {
+  position: relative;
+  flex: 1;
+  min-height: 4.6em;
+  margin: 0;
+  padding: 10px 16px;
+  border: 2px solid var(--c);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--c) 10%, var(--bg));
+  font-size: .95rem;
+  line-height: 1.5;
+  transition: border-color .6s;
+}
+
+/* Ogonek dymka — po stronie maskotki */
+.presenter__bubble::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -8px;
+  width: 12px;
+  height: 12px;
+  border-bottom: 2px solid var(--c);
+  border-left: 2px solid var(--c);
+  background: color-mix(in srgb, var(--c) 10%, var(--bg));
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.presenter--right .presenter__bubble::before {
+  right: -8px;
+  left: auto;
+  border: 0;
+  border-top: 2px solid var(--c);
+  border-right: 2px solid var(--c);
+}
+
+.host {
+  flex: none;
+  width: 84px;
+  height: 98px;
+  overflow: visible;
+}
+
+.host__face,
+.host__body {
+  fill: color-mix(in srgb, var(--c) 16%, var(--bg));
+  stroke: var(--c);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  transition: fill .6s, stroke .6s;
+}
+
+.host__arm path,
+.host__antenna {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 4;
+  stroke-linecap: round;
+  transition: stroke .6s;
+}
+
+.host__antenna {
+  stroke-width: 3;
+}
+
+.host__bulb,
+.hand,
+.host__mouth {
+  fill: var(--c);
+  transition: fill .6s;
+}
+
+.host__eye {
+  fill: var(--fg);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: host-blink 4.5s infinite;
+}
+
+.host__mouth {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scaleY(.4);
+}
+
+.host__bob  { animation: host-float 3s ease-in-out infinite; }
+.host__head { transform-origin: 60px 104px; }
+
+.host__arm--right { transform-origin: 76px 114px; }
+.host__arm--left  { transform-origin: 44px 114px; }
+
+.host.hop { animation: host-hop .6s ease-out; }
+
+.host.talking .host__mouth { animation: host-talk .28s ease-in-out infinite alternate; }
+
+/* Gesty */
+.g-wave  .host__arm--right { animation: arm-wave .55s ease-in-out infinite alternate; }
+.g-point .host__arm--right { transform: rotate(-65deg); animation: arm-point 1s ease-in-out infinite alternate; }
+.g-think .host__arm--right { transform: rotate(-150deg); }
+.g-think .host__head       { animation: head-tilt 2.4s ease-in-out infinite alternate; }
+.g-think .host__bulb       { animation: bulb-pulse 1s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+.g-nod   .host__head       { animation: head-nod .8s ease-in-out infinite; }
+.g-cheer .host__arm--right { animation: arm-wave .35s ease-in-out infinite alternate; }
+.g-cheer .host__arm--left  { animation: arm-cheer-left .35s ease-in-out infinite alternate; }
+.g-cheer .host__bob        { animation: host-jump .5s ease-in-out infinite; }
+
+@keyframes host-float  { 50% { transform: translateY(-4px); } }
+@keyframes host-jump   { 50% { transform: translateY(-10px); } }
+@keyframes host-hop    { 40% { transform: translateY(-16px); } }
+@keyframes host-blink  { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
+@keyframes host-talk   { from { transform: scaleY(.4); } to { transform: scaleY(1.3); } }
+@keyframes arm-wave    { from { transform: rotate(-115deg); } to { transform: rotate(-70deg); } }
+@keyframes arm-point   { from { transform: rotate(-65deg); } to { transform: rotate(-78deg); } }
+@keyframes arm-cheer-left { from { transform: rotate(115deg); } to { transform: rotate(70deg); } }
+@keyframes head-tilt   { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+@keyframes head-nod    { 50% { transform: translateY(3px) rotate(2deg); } }
+@keyframes bulb-pulse  { to { transform: scale(1.6); } }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+
 /* 8. Responsywność i dostępność
    ========================================================================== */
 
@@ -658,6 +800,15 @@ body.started .welcome {
     min-height: 0;
   }
 
+  .host {
+    width: 64px;
+    height: 75px;
+  }
+
+  .presenter__bubble {
+    font-size: .88rem;
+  }
+
   .slide {
     padding: 20px 18px;
   }
@@ -667,5 +818,12 @@ body.started .welcome {
   * {
     animation-duration: .01s !important;
     transition-duration: .01s !important;
+  }
+
+  /* nieskończone animacje wyłączamy całkiem */
+  .spin,
+  .host,
+  .host * {
+    animation: none !important;
   }
 }
