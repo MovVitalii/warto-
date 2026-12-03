@@ -142,11 +142,11 @@ const SLIDES = [
 ];
 
 /**
- * Prowadzący (maskotka „Kroki”): kwestia i gest dla każdego slajdu, w kolejności SLIDES.
+ * Prowadzący (maskotka sowa „Owl”) na slajdach prezentacji: kwestia i gest dla każdego slajdu, w kolejności SLIDES.
  * gesture: wave | point | think | nod | cheer
  */
 const HOST = [
-  { gesture: 'wave',  say: 'Cześć! Jestem Kroki. Dziś opowiem Wam, jak ciągle się udoskonalamy.' },
+  { gesture: 'wave',  say: 'Cześć! Jestem Owl. Dziś opowiem Wam, jak ciągle się udoskonalamy.' },
   { gesture: 'point', say: 'Trzy rzeczy: nie bójmy się zmian, pytajmy o opinię i działajmy małymi krokami.' },
   { gesture: 'think', say: 'Ta historia pokazuje, że czasem warto się zatrzymać i zapytać: co możemy zrobić lepiej?' },
   { gesture: 'nod',   say: 'Feedback to prezent. Pokazuje nam to, czego sami nie widzimy.' },
@@ -154,4 +154,17 @@ const HOST = [
   { gesture: 'point', say: 'Trzy nawyki na każdy dzień. Zacznijcie od jednego.' },
   { gesture: 'think', say: 'A teraz Wasza kolej. Jaki będzie Wasz 1% od jutra?' },
   { gesture: 'cheer', say: 'Dziękuję za uwagę! Do zobaczenia – i samych małych kroków!' }
+];
+
+/**
+ * Prowadzący przy pozostałych wartościach — w kolejności VALUES
+ * (ostatnia wartość ma prezentację, więc używa HOST powyżej).
+ */
+const VALUE_HOST = [
+  { gesture: 'wave',  say: 'Zacznijmy od zespołu! Razem możemy więcej – dlatego jesteśmy jednym zespołem.' },
+  { gesture: 'nod',   say: 'Wierzymy w ludzi: ufamy sobie, słuchamy się i uczymy od siebie nawzajem.' },
+  { gesture: 'point', say: 'Przedsiębiorczość to ciekawość i kreatywność – szukamy okazji, by lepiej służyć klientom.' },
+  { gesture: 'think', say: 'Świadomość kosztów to mądre wybory: robić więcej mniejszym kosztem, bez utraty jakości.' },
+  { gesture: 'point', say: 'Szczerość i otwartość: mówimy, co myślimy, a gdy decyzja zapadnie – wspólnie ją realizujemy.' },
+  { gesture: 'nod',   say: 'Prostota: mniej znaczy więcej. Przechodzimy od razu do sedna.' }
 ];
