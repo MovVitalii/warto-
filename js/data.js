@@ -15,24 +15,30 @@ const ICONS = {
   dot:   '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.2"/>'
 };
 
-/** Siedem wartości: name = tytuł, color = kolor akcentu, icon = klucz z ICONS, text = opis */
+/**
+ * Siedem wartości: name = tytuł, color = kolor akcentu, icon = klucz z ICONS, text = opis,
+ * host = kwestia i gest sowy Owl (ostatnia wartość ma prezentację — jej kwestie są w HOST niżej)
+ */
 const VALUES = [
   {
     name: 'Jesteśmy jednym zespołem',
     color: '#5eead4',
     icon: 'team',
+    host: { gesture: 'wave', say: 'Zacznijmy od zespołu! Razem możemy więcej – dlatego jesteśmy jednym zespołem.' },
     text: 'Nasze miejsce pracy jest otwarte i pełne szacunku. Zachęcamy i pomagamy sobie, żeby móc razem zwyciężać. Widzimy szeroką perspektywę i współpracujemy ponad podziałami dzieląc się naszymi umiejętnościami i wiedzą w najlepszym interesie naszej firmy, kreując bezkonkurencyjną wartość dla klienta.'
   },
   {
     name: 'Wierzymy w ludzi',
     color: '#fb7ba2',
     icon: 'heart',
+    host: { gesture: 'nod', say: 'Wierzymy w ludzi: ufamy sobie, słuchamy się i uczymy od siebie nawzajem.' },
     text: 'Jesteśmy najlepsi, jacy możemy być, i wydobywamy to, co najlepsze w każdym z nas i w naszej firmie. Umożliwiamy innym przejmowanie odpowiedzialności i ufamy im, a także przyjmujemy różne punkty widzenia. Słuchamy naszych kolegów i uczymy się od nich'
   },
   {
     name: 'Jesteśmy przedsiębiorcami',
     color: '#ffb547',
     icon: 'bolt',
+    host: { gesture: 'point', say: 'Przedsiębiorczość to ciekawość i kreatywność – szukamy okazji, by lepiej służyć klientom.' },
     text: 'Mamy silne nastawienie na biznes. Jesteśmy ciekawi i kreatywni oraz wykorzystujemy każdą okazję, aby dostosować się do stale zmieniających się potrzeb klientów. Nasze innowacyjne i elastyczne podejście zapewnia najlepszą ofertę i doświadczenie dla klientów'
   },
   {
@@ -45,18 +51,21 @@ const VALUES = [
     name: 'Jesteśmy świadomi kosztów',
     color: '#9be564',
     icon: 'coin',
+    host: { gesture: 'think', say: 'Świadomość kosztów to mądre wybory: robić więcej mniejszym kosztem, bez utraty jakości.' },
     text: 'Dokonujemy ostrożnych, zrównoważonych wyborów, odpowiedzialnie wykorzystując zasoby i robiąc więcej mniejszym kosztem. Dbamy o korzystny stosunek jakości do ceny, sprawiając, że zrównoważony styl życia jest dostępny dla każdego.'
   },
   {
     name: 'Jesteśmy szczerzy i otwarci',
     color: '#ff8a5c',
     icon: 'talk',
+    host: { gesture: 'point', say: 'Szczerość i otwartość: mówimy, co myślimy, a gdy decyzja zapadnie – wspólnie ją realizujemy.' },
     text: 'Jesteśmy otwarci, szczerzy i pokorni. Zastanawiamy się nad swoim zachowaniem i słuchamy innych. Odzywamy się, ale po podjęciu decyzji zobowiązujemy się do jej realizacji. Jesteśmy gotowi do kwestionowania własnych pomysłów i cieszymy się, że najlepszy pomysł zwycięży.'
   },
   {
     name: 'Stawiamy na prostotę',
     color: '#c58bff',
     icon: 'dot',
+    host: { gesture: 'nod', say: 'Prostota: mniej znaczy więcej. Przechodzimy od razu do sedna.' },
     text: 'Dążymy do prostoty i przechodzimy od razu do sedna, ponieważ przejrzystość pomaga nam skupić się na tym, co ważne. Nie komplikujemy nadmiernie, dzięki czemu możemy być przejrzyści i skuteczni. Tak naprawdę mniej znaczy więcej'
   }
 ];
@@ -154,17 +163,4 @@ const HOST = [
   { gesture: 'point', say: 'Trzy nawyki na każdy dzień. Zacznijcie od jednego.' },
   { gesture: 'think', say: 'A teraz Wasza kolej. Jaki będzie Wasz 1% od jutra?' },
   { gesture: 'cheer', say: 'Dziękuję za uwagę! Do zobaczenia – i samych małych kroków!' }
-];
-
-/**
- * Prowadzący przy pozostałych wartościach — w kolejności VALUES
- * (ostatnia wartość ma prezentację, więc używa HOST powyżej).
- */
-const VALUE_HOST = [
-  { gesture: 'wave',  say: 'Zacznijmy od zespołu! Razem możemy więcej – dlatego jesteśmy jednym zespołem.' },
-  { gesture: 'nod',   say: 'Wierzymy w ludzi: ufamy sobie, słuchamy się i uczymy od siebie nawzajem.' },
-  { gesture: 'point', say: 'Przedsiębiorczość to ciekawość i kreatywność – szukamy okazji, by lepiej służyć klientom.' },
-  { gesture: 'think', say: 'Świadomość kosztów to mądre wybory: robić więcej mniejszym kosztem, bez utraty jakości.' },
-  { gesture: 'point', say: 'Szczerość i otwartość: mówimy, co myślimy, a gdy decyzja zapadnie – wspólnie ją realizujemy.' },
-  { gesture: 'nod',   say: 'Prostota: mniej znaczy więcej. Przechodzimy od razu do sedna.' }
 ];
