@@ -6,7 +6,7 @@
    4. Panel tekstowy
    5. Nawigacja (sześciokąty)
    6. Ekran powitalny i przyciski
-   7. Prezentacja (+ 7b. maskotka Kroki)
+   7. Prezentacja (+ 7b. sowa Owl)
    8. Responsywność i dostępność
    ========================================================================== */
 
@@ -239,6 +239,10 @@ body:not(.started) main {
 
 /* 4. Panel tekstowy
    ========================================================================== */
+
+.content {
+  min-width: 0;
+}
 
 .text-panel {
   min-height: 300px;
@@ -622,14 +626,14 @@ body.started .welcome {
 }
 
 
-/* 7b. Prowadzący (maskotka Kroki)
+/* 7b. Prowadzący (sowa Owl)
    ========================================================================== */
 
 .presenter {
   display: flex;
   align-items: center;
   gap: 16px;
-  margin-top: 14px;
+  margin-top: 18px;
 }
 
 .presenter--right {
@@ -688,21 +692,24 @@ body.started .welcome {
   transition: fill .6s, stroke .6s;
 }
 
-.host__arm path,
-.host__antenna {
+.host__wing {
+  fill: color-mix(in srgb, var(--c) 30%, var(--bg));
+  stroke: var(--c);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  transition: fill .6s, stroke .6s;
+}
+
+.host__feather {
   fill: none;
   stroke: var(--c);
-  stroke-width: 4;
+  stroke-opacity: .5;
+  stroke-width: 2.5;
   stroke-linecap: round;
-  transition: stroke .6s;
+  stroke-linejoin: round;
 }
 
-.host__antenna {
-  stroke-width: 3;
-}
-
-.host__bulb,
-.hand,
+.host__feet,
 .host__mouth {
   fill: var(--c);
   transition: fill .6s;
@@ -710,22 +717,33 @@ body.started .welcome {
 
 .host__eye {
   fill: var(--fg);
+  stroke: var(--c);
+  stroke-width: 2.5;
+  transition: stroke .6s;
+}
+
+.host__pupil {
+  fill: var(--bg);
+}
+
+.host__eye,
+.host__pupil {
   transform-box: fill-box;
   transform-origin: center;
   animation: host-blink 4.5s infinite;
 }
 
+/* Dziób „otwiera się”, gdy sowa mówi */
 .host__mouth {
   transform-box: fill-box;
-  transform-origin: center;
-  transform: scaleY(.4);
+  transform-origin: 50% 0;
 }
 
 .host__bob  { animation: host-float 3s ease-in-out infinite; }
-.host__head { transform-origin: 60px 104px; }
+.host__head { transform-origin: 60px 84px; }
 
-.host__arm--right { transform-origin: 76px 114px; }
-.host__arm--left  { transform-origin: 44px 114px; }
+.host__arm--right { transform-origin: 90px 82px; }
+.host__arm--left  { transform-origin: 30px 82px; }
 
 .host.hop { animation: host-hop .6s ease-out; }
 
@@ -733,10 +751,9 @@ body.started .welcome {
 
 /* Gesty */
 .g-wave  .host__arm--right { animation: arm-wave .55s ease-in-out infinite alternate; }
-.g-point .host__arm--right { transform: rotate(-65deg); animation: arm-point 1s ease-in-out infinite alternate; }
-.g-think .host__arm--right { transform: rotate(-150deg); }
+.g-point .host__arm--right { transform: rotate(-125deg); animation: arm-point 1s ease-in-out infinite alternate; }
+.g-think .host__arm--right { transform: rotate(-170deg); }
 .g-think .host__head       { animation: head-tilt 2.4s ease-in-out infinite alternate; }
-.g-think .host__bulb       { animation: bulb-pulse 1s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
 .g-nod   .host__head       { animation: head-nod .8s ease-in-out infinite; }
 .g-cheer .host__arm--right { animation: arm-wave .35s ease-in-out infinite alternate; }
 .g-cheer .host__arm--left  { animation: arm-cheer-left .35s ease-in-out infinite alternate; }
@@ -746,13 +763,12 @@ body.started .welcome {
 @keyframes host-jump   { 50% { transform: translateY(-10px); } }
 @keyframes host-hop    { 40% { transform: translateY(-16px); } }
 @keyframes host-blink  { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
-@keyframes host-talk   { from { transform: scaleY(.4); } to { transform: scaleY(1.3); } }
+@keyframes host-talk   { from { transform: scaleY(1); } to { transform: scaleY(.5); } }
 @keyframes arm-wave    { from { transform: rotate(-115deg); } to { transform: rotate(-70deg); } }
-@keyframes arm-point   { from { transform: rotate(-65deg); } to { transform: rotate(-78deg); } }
+@keyframes arm-point   { from { transform: rotate(-125deg); } to { transform: rotate(-142deg); } }
 @keyframes arm-cheer-left { from { transform: rotate(115deg); } to { transform: rotate(70deg); } }
 @keyframes head-tilt   { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
 @keyframes head-nod    { 50% { transform: translateY(3px) rotate(2deg); } }
-@keyframes bulb-pulse  { to { transform: scale(1.6); } }
 
 .sr-only {
   position: absolute;
