@@ -163,8 +163,8 @@ function pick(index) {
   if (showDeck) {
     goToSlide(0);
   } else {
-    clearInterval(typingTimer);
     renderText(value);
+    hostSay(value.host || { gesture: 'nod', say: value.text.split(/(?<=\.)\s+/)[0] }, index % 2 === 1);
   }
 }
 
@@ -182,18 +182,17 @@ function goToSlide(index) {
   el.prevBtn.disabled = slideIndex === 0;
   el.nextBtn.disabled = slideIndex === SLIDES.length - 1;
 
-  hostSay(slideIndex);
+  hostSay(HOST[slideIndex], slideIndex % 2 === 1);
 }
 
 
-/* ---------- Prowadzący (maskotka) ---------- */
+/* ---------- Prowadzący (maskotka): line = { gesture, say } ---------- */
 
-function hostSay(index) {
-  const line = HOST[index];
+function hostSay(line, onRight) {
   clearInterval(typingTimer);
 
   el.host.setAttribute('class', 'host g-' + line.gesture);
-  el.presenter.classList.toggle('presenter--right', index % 2 === 1);
+  el.presenter.classList.toggle('presenter--right', onRight);
 
   // podskok przy każdym nowym slajdzie
   el.host.classList.remove('hop');
